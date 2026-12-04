@@ -45,7 +45,7 @@ Compose the plugin candy as a deploy substrate:
   `cmd/serve/main.go`.
 - `charly.yml` — the root project manifest (`discover: candy`) plus the
   `check-exampledeploy:` R10 bed.
-- `.github/workflows/tag-on-merge.yml` — CalVer tag + `CHANGELOG/` on merge.
+- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
 
 ## Related
 
