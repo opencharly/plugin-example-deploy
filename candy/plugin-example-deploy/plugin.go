@@ -115,7 +115,7 @@ func (provider) Invoke(ctx context.Context, req *pb.InvokeRequest) (*pb.InvokeRe
 	// the in-proc local deploy walk's in-proc walk. The F2 legs (RunSystem/RunUser/PutFile) execute
 	// every plugin-renderable step kind; the HOST-ENGINE kinds — here BuilderStep
 	// (pixi/npm/cargo/aur) and LocalPkgInstallStep (download the published package, or
-	// build it via the `charly generate-packages` plugin in the dev path) — are
+	// build it via the `charly release-package` plugin in the dev path) — are
 	// driven over the RunHostStep reverse leg: the host runs the localpkg machinery and
 	// installs the artifact onto the venue, returning the step's teardown ReverseOps
 	// which we fold into the DeployReply (record-and-replay).
@@ -126,7 +126,7 @@ func (provider) Invoke(ctx context.Context, req *pb.InvokeRequest) (*pb.InvokeRe
 			case "Builder", "LocalPkgInstall":
 				// HOST-ENGINE channel: the host runs the localpkg machinery (download the
 				// published package from the distro repo, or build it via the
-				// `charly generate-packages` plugin in the dev path) + installs it onto the
+				// `charly release-package` plugin in the dev path) + installs it onto the
 				// venue. The plugin owns the WALK ordering; the host owns the ENGINE.
 				ops, berr := exec.RunHostStep(ctx, step, nil)
 				if berr != nil {

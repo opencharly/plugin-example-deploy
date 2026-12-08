@@ -17,7 +17,7 @@ plugin-example-deploy:
             RunSystem/PutFile legs cannot execute because they need the HOST build ENGINE
             — drive the RunHostStep host-engine reverse leg so the host runs the localpkg
             machinery (download the published package, or build it via the
-            `charly generate-packages` plugin in the dev path) and installs the artifact
+            `charly release-package` plugin in the dev path) and installs the artifact
             onto the venue. It returns plugin-script reverse ops the host records in
             the install ledger and replays at `charly deploy del`. The deploy-class
             companion of the verb-class candy/plugin-example-external.
